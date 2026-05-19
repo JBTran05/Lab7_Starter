@@ -65,13 +65,19 @@ describe('Basic user flow for Website', () => {
      * Once you have the innerText property, use innerText.jsonValue() to get the text value of it
      * Remember to remove the .skip from this it once you are finished writing this test.
      */
+    // Grab the first element on page
     const firstItem = await page.$('product-item');
+    // Get the shadowRoot of that element
     const shadowRoot = await firstItem.getProperty('shadowRoot');
+    // Query the button inside the shadowRoot
     const button = await shadowRoot.$('button');
+    // Click the button to add the item to cart
     await button.click();
+    // Get the innerText property of the button
     const innerText = await button.getProperty('innerText');
+    // Convert the property handle to an actual string value
     const buttonText = await innerText.jsonValue();
-
+    // Expect the button text to now say "Remove from Cart"
     expect(buttonText).toBe('Remove from Cart');
   }, 2500);
 
@@ -88,7 +94,7 @@ describe('Basic user flow for Website', () => {
      * Remember to remove the .skip from this it once you are finished writing this test.
      */
 
-       // Grab all elements on page
+    // Grab all elements on page
     const allItems = await page.$$('product-item');
 
     // Loop through every product item and click its button
